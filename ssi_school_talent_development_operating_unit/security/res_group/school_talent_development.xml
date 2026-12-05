@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<!-- One shared group, used by the talent development and the training
+     session record rules alike. -->
+<record id="school_talent_development_operating_unit_group" model="res.groups">
+    <field name="name">Operating Unit</field>
+    <field
+            name="category_id"
+            ref="school_talent_development_operating_unit_module_category"
+        />
+</record>
+
+<!-- Extend (not replace) the Company group of the base module, so its
+     members keep the Operating Unit group. ``(4, ...)`` adds to the
+     implications already set by the base module. -->
+<record
+        id="ssi_school_talent_development.school_talent_development_company_group"
+        model="res.groups"
+    >
+    <field
+            name="implied_ids"
+            eval="[(4, ref('school_talent_development_operating_unit_group'))]"
+        />
+</record>
+</odoo>
