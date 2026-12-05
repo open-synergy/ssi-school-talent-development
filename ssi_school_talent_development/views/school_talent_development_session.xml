@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_talent_development_session_view_search" model="ir.ui.view">
+    <field name="name">school_talent_development_session - search</field>
+    <field name="model">school_talent_development_session</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="development_id" />
+                <field name="topic" />
+                <field name="date" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="before">
+                <filter
+                        name="group_by_development_id"
+                        string="Talent Development"
+                        context="{'group_by': 'development_id'}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_talent_development_session_view_tree" model="ir.ui.view">
+    <field name="name">school_talent_development_session - tree</field>
+    <field name="model">school_talent_development_session</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="development_id" />
+                <field name="date" />
+                <field name="topic" />
+                <field name="location" optional="hide" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_talent_development_session_view_form" model="ir.ui.view">
+    <field name="name">school_talent_development_session - form</field>
+    <field name="model">school_talent_development_session</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button
+                        name="action_load_participants"
+                        type="object"
+                        string="Load Participants"
+                        class="oe_highlight"
+                        attrs="{'invisible':[('state','!=','draft')]}"
+                    />
+            </xpath>
+            <xpath expr="//group[@name='header_left']" position="inside">
+                <field
+                        name="development_id"
+                        options="{'no_create': True}"
+                        domain="[('state', '=', 'open')]"
+                    />
+                <field name="topic" />
+                <field name="location" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="date" />
+                <field name="time_start" widget="float_time" />
+                <field name="time_end" widget="float_time" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="attendance" string="Attendances">
+                    <field name="attendance_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field
+                                    name="participant_id"
+                                    options="{'no_create': True}"
+                                    domain="[('development_id', '=', parent.development_id)]"
+                                />
+                            <field name="student_id" />
+                            <field name="attendance_state" />
+                            <field name="note" />
+                        </tree>
+                        <form>
+                            <group name="attendance_group_1">
+                                <field
+                                        name="participant_id"
+                                        domain="[('development_id', '=', parent.development_id)]"
+                                    />
+                                <field name="student_id" />
+                                <field name="attendance_state" />
+                                <field name="note" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="coach" string="Coaches">
+                    <field name="coach_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="teacher_id" options="{'no_create': True}" />
+                            <field name="partner_id" options="{'no_create': True}" />
+                        </tree>
+                        <form>
+                            <group name="coach_group_1">
+                                <field name="teacher_id" />
+                                <field name="partner_id" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="description" string="Description">
+                    <field name="description" colspan="4" nolabel="1" />
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_talent_development_session_action" model="ir.actions.act_window">
+    <field name="name">Training Sessions</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_talent_development_session</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_talent_development_session_menu"
+        name="Training Sessions"
+        parent="menu_talent_development_root"
+        action="school_talent_development_session_action"
+        groups="school_talent_development_session_viewer_group"
+        sequence="20"
+    />
+</odoo>
