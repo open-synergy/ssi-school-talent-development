@@ -46,7 +46,7 @@ class SchoolTalentDevelopmentCoach(models.Model):
         help="Role of the coach in the talent development.",
     )
 
-    @api.constrains("teacher_id", "coach_partner_id")
+    @api.constrains("development_id", "teacher_id", "coach_partner_id")
     def _check_one_coach(self):
         """Check that exactly one of the teacher and the partner is set.
 

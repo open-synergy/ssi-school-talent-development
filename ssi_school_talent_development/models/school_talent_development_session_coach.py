@@ -41,7 +41,7 @@ class SchoolTalentDevelopmentSessionCoach(models.Model):
         "filled.",
     )
 
-    @api.constrains("teacher_id", "partner_id")
+    @api.constrains("session_id", "teacher_id", "partner_id")
     def _check_one_coach(self):
         """Check that exactly one of the teacher and the contact is set.
 
