@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_talent_development_all_access" model="ir.model.access">
+    <field name="name">school_talent_development - all</field>
+    <field name="model_id" ref="model_school_talent_development" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="school_talent_development_user_access" model="ir.model.access">
+    <field name="name">school_talent_development - user</field>
+    <field name="model_id" ref="model_school_talent_development" />
+    <field name="group_id" ref="school_talent_development_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+<record id="school_talent_development_viewer_access" model="ir.model.access">
+    <field name="name">school_talent_development - viewer</field>
+    <field name="model_id" ref="model_school_talent_development" />
+    <field name="group_id" ref="school_talent_development_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="school_talent_development_coach_viewer_access" model="ir.model.access">
+    <field name="name">school_talent_development_coach - viewer</field>
+    <field name="model_id" ref="model_school_talent_development_coach" />
+    <field name="group_id" ref="school_talent_development_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="school_talent_development_coach_user_access" model="ir.model.access">
+    <field name="name">school_talent_development_coach - user</field>
+    <field name="model_id" ref="model_school_talent_development_coach" />
+    <field name="group_id" ref="school_talent_development_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+<record
+        id="school_talent_development_participant_viewer_access"
+        model="ir.model.access"
+    >
+    <field name="name">school_talent_development_participant - viewer</field>
+    <field name="model_id" ref="model_school_talent_development_participant" />
+    <field name="group_id" ref="school_talent_development_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="school_talent_development_participant_user_access" model="ir.model.access">
+    <field name="name">school_talent_development_participant - user</field>
+    <field name="model_id" ref="model_school_talent_development_participant" />
+    <field name="group_id" ref="school_talent_development_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+<record id="school_talent_development_session_viewer_access" model="ir.model.access">
+    <field name="name">school_talent_development_session - viewer</field>
+    <field name="model_id" ref="model_school_talent_development_session" />
+    <field name="group_id" ref="school_talent_development_session_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="school_talent_development_session_user_access" model="ir.model.access">
+    <field name="name">school_talent_development_session - user</field>
+    <field name="model_id" ref="model_school_talent_development_session" />
+    <field name="group_id" ref="school_talent_development_session_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+<record
+        id="school_talent_development_session_coach_viewer_access"
+        model="ir.model.access"
+    >
+    <field name="name">school_talent_development_session_coach - viewer</field>
+    <field name="model_id" ref="model_school_talent_development_session_coach" />
+    <field name="group_id" ref="school_talent_development_session_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record
+        id="school_talent_development_session_coach_user_access"
+        model="ir.model.access"
+    >
+    <field name="name">school_talent_development_session_coach - user</field>
+    <field name="model_id" ref="model_school_talent_development_session_coach" />
+    <field name="group_id" ref="school_talent_development_session_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+<record
+        id="school_talent_development_session_attendance_viewer_access"
+        model="ir.model.access"
+    >
+    <field name="name">school_talent_development_session_attendance - viewer</field>
+    <field name="model_id" ref="model_school_talent_development_session_attendance" />
+    <field name="group_id" ref="school_talent_development_session_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record
+        id="school_talent_development_session_attendance_user_access"
+        model="ir.model.access"
+    >
+    <field name="name">school_talent_development_session_attendance - user</field>
+    <field name="model_id" ref="model_school_talent_development_session_attendance" />
+    <field name="group_id" ref="school_talent_development_session_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+</odoo>

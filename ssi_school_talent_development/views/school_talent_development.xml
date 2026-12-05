@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_talent_development_view_search" model="ir.ui.view">
+    <field name="name">school_talent_development - search</field>
+    <field name="model">school_talent_development</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="program_id" />
+                <field name="school_id" />
+                <field name="academic_year_id" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="before">
+                <filter
+                        name="group_by_program_id"
+                        string="Program"
+                        context="{'group_by': 'program_id'}"
+                    />
+                <filter
+                        name="group_by_talent_type"
+                        string="Talent Type"
+                        context="{'group_by': 'talent_type'}"
+                    />
+                <filter
+                        name="group_by_academic_year_id"
+                        string="Academic Year"
+                        context="{'group_by': 'academic_year_id'}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_talent_development_view_tree" model="ir.ui.view">
+    <field name="name">school_talent_development - tree</field>
+    <field name="model">school_talent_development</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="program_id" />
+                <field name="school_id" />
+                <field name="talent_type" />
+                <field name="academic_year_id" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_talent_development_view_form" model="ir.ui.view">
+    <field name="name">school_talent_development - form</field>
+    <field name="model">school_talent_development</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//group[@name='header_left']" position="inside">
+                <field name="program_id" options="{'no_create': True}" />
+                <field name="school_id" />
+                <field name="talent_type" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="academic_year_id" options="{'no_create': True}" />
+                <field
+                        name="academic_term_id"
+                        options="{'no_create': True}"
+                        domain="[('year_id', '=', academic_year_id)]"
+                    />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="coach" string="Coaches">
+                    <field name="coach_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="teacher_id" options="{'no_create': True}" />
+                            <field
+                                    name="coach_partner_id"
+                                    options="{'no_create': True}"
+                                />
+                            <field name="role" />
+                        </tree>
+                        <form>
+                            <group name="coach_group_1">
+                                <field name="teacher_id" />
+                                <field name="coach_partner_id" />
+                                <field name="role" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="participant" string="Participants">
+                    <field name="participant_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="student_id" options="{'no_create': True}" />
+                            <field name="homeroom_id" options="{'no_create': True}" />
+                            <field name="notes" />
+                        </tree>
+                        <form>
+                            <group name="participant_group_1">
+                                <field name="student_id" />
+                                <field name="homeroom_id" />
+                                <field name="notes" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="session" string="Training Sessions">
+                    <field name="session_ids" nolabel="1">
+                        <tree>
+                            <field name="display_name" string="# Document" />
+                            <field name="date" />
+                            <field name="topic" />
+                            <field name="state" />
+                        </tree>
+                        <form>
+                            <group name="session_group_1">
+                                <field name="display_name" string="# Document" />
+                                <field name="date" />
+                                <field name="topic" />
+                                <field name="state" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_talent_development_action" model="ir.actions.act_window">
+    <field name="name">Talent Developments</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_talent_development</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_talent_development_menu"
+        name="Talent Developments"
+        parent="menu_talent_development_root"
+        action="school_talent_development_action"
+        groups="school_talent_development_viewer_group"
+        sequence="10"
+    />
+</odoo>
