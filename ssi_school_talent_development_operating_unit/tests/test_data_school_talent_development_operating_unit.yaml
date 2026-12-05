@@ -1,0 +1,558 @@
+options:
+  auto_refresh: true
+
+# T-01: the ``setup:`` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique key (code, login and
+# the Operating Unit name) is generated per replay and aliases never carry
+# over.
+setup:
+  steps:
+    - step: "Get main company"
+      action: "ref"
+      xml_id: "base.main_company"
+      save_as: "company"
+
+    - step: "Create partner for Operating Unit A"
+      action: "create"
+      model: "res.partner"
+      save_as: "ou_a_partner"
+      values:
+        name: "SSTDOU Operating Unit A Partner"
+
+    - step: "Create Operating Unit A"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_a"
+      values:
+        name:
+          "EVAL: 'SSTDOU Operating Unit A %d' % env['operating.unit'].search_count([])"
+        code: "EVAL: 'SSTDOUA%d' % env['operating.unit'].search_count([])"
+        company_id: "REC: company.id"
+        partner_id: "REC: ou_a_partner.id"
+
+    - step: "Create partner for Operating Unit B"
+      action: "create"
+      model: "res.partner"
+      save_as: "ou_b_partner"
+      values:
+        name: "SSTDOU Operating Unit B Partner"
+
+    - step: "Create Operating Unit B"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_b"
+      values:
+        name:
+          "EVAL: 'SSTDOU Operating Unit B %d' % env['operating.unit'].search_count([])"
+        code: "EVAL: 'SSTDOUB%d' % env['operating.unit'].search_count([])"
+        company_id: "REC: company.id"
+        partner_id: "REC: ou_b_partner.id"
+
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSTDOU Grade Type"
+        code: "EVAL: 'SSTDOUGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSTDOU School"
+        code: "EVAL: 'SSTDOUSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SSTDOU Academic Year"
+        code: "EVAL: 'SSTDOUAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the student contact"
+      action: "create"
+      model: "res.partner"
+      save_as: "student_contact"
+      values:
+        name: "SSTDOU Student Contact"
+
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "SSTDOU Student"
+        code: "EVAL: 'SSTDOUST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: student_contact.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the external coach"
+      action: "create"
+      model: "res.partner"
+      save_as: "external_coach"
+      values:
+        name: "SSTDOU External Coach"
+
+    - step: "Create the talent program"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "program"
+      values:
+        name: "SSTDOU Mathematics Olympiad"
+        code: "EVAL: 'SSTDOUPR%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: school.id"
+        talent_type: "academic"
+        field_area: "Mathematics olympiad"
+
+    # The default Operating Unit of this user is A, but it may use A and B.
+    - step: "Create a user whose default Operating Unit is A"
+      action: "create"
+      model: "res.users"
+      save_as: "default_a_user"
+      values:
+        name: "SSTDOU Default A User"
+        login:
+          "EVAL: 'sstdou_default_a_%d@example.com' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF:
+                ssi_school_talent_development.school_talent_development_validator_group"
+        assigned_operating_unit_ids:
+          - - 6
+            - 0
+            - - "REC: ou_a.id"
+              - "REC: ou_b.id"
+        default_operating_unit_id: "REC: ou_a.id"
+
+    # Deliberately NOT in ``base.group_user``: the internal user rule of the
+    # base module would OR its own domain back into the group rules of the
+    # user and mask the Operating Unit rule. Without it, this rule is the
+    # ONLY active group rule for the user, so the assertions below are
+    # caused by it alone.
+    - step: "Create a user restricted to Operating Unit A only"
+      action: "create"
+      model: "res.users"
+      save_as: "restricted_user"
+      values:
+        name: "SSTDOU Restricted User"
+        login:
+          "EVAL: 'sstdou_restricted_%d@example.com' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF:
+                ssi_school_talent_development.school_talent_development_viewer_group"
+              - "REF:
+                ssi_school_talent_development.school_talent_development_session_viewer_group"
+              - "REF:
+                ssi_school_talent_development_operating_unit.school_talent_development_operating_unit_group"
+        assigned_operating_unit_ids:
+          - - 6
+            - 0
+            - - "REC: ou_a.id"
+
+scenarios:
+  - name:
+      "Operating Unit of a new talent development follows the form value, not the
+      default of the user, and the session takes it"
+    steps:
+      - step:
+          "A talent development made without an Operating Unit takes the default of the
+          user"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "dev_default"
+        as_user: "default_a_user"
+        values:
+          program_id: "REC: program.id"
+          academic_year_id: "REC: academic_year.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+
+      - step: "The Operating Unit is A, the default of the user"
+        action: "assert"
+        target: "dev_default"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a.id"
+
+      - step:
+          "A talent development made at Operating Unit B by a user whose default is A"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "dev_b"
+        as_user: "default_a_user"
+        values:
+          program_id: "REC: program.id"
+          academic_year_id: "REC: academic_year.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+
+      - step: "The Operating Unit is B, not the default of the user"
+        action: "assert"
+        target: "dev_b"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b.id"
+
+      - step: "Add the external coach"
+        action: "create"
+        model: "school_talent_development_coach"
+        values:
+          development_id: "REC: dev_b.id"
+          coach_partner_id: "REC: external_coach.id"
+
+      - step: "Add the student"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: dev_b.id"
+          student_id: "REC: student.id"
+
+      - step: "Confirm the talent development"
+        action: "call"
+        target: "dev_b"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the talent development, which opens it"
+        action: "call"
+        target: "dev_b"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the training session"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "session_b"
+        values:
+          development_id: "REC: dev_b.id"
+          date: 2026-08-01
+          time_start: 8.0
+          time_end: 10.0
+          topic: "SSTDOU Algebra drill"
+
+      - step: "The session takes Operating Unit B from the talent development"
+        action: "assert"
+        target: "session_b"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b.id"
+
+  - name: "Session follows the Operating Unit of its talent development"
+    steps:
+      - step: "Create the talent development a"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "dev_a"
+        values:
+          program_id: "REC: program.id"
+          academic_year_id: "REC: academic_year.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+
+      - step: "Add the external coach to talent development a"
+        action: "create"
+        model: "school_talent_development_coach"
+        values:
+          development_id: "REC: dev_a.id"
+          coach_partner_id: "REC: external_coach.id"
+
+      - step: "Add the student to talent development a"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: dev_a.id"
+          student_id: "REC: student.id"
+
+      - step: "Confirm talent development a"
+        action: "call"
+        target: "dev_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve talent development a, which opens it"
+        action: "call"
+        target: "dev_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the training session of talent development a"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "session_a"
+        values:
+          development_id: "REC: dev_a.id"
+          date: 2026-08-01
+          time_start: 8.0
+          time_end: 10.0
+          topic: "SSTDOU Algebra drill a"
+
+      - step: "The session is at Operating Unit A"
+        action: "assert"
+        target: "session_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a.id"
+
+      - step: "Move the talent development to Operating Unit B"
+        action: "write"
+        target: "dev_a"
+        values:
+          operating_unit_id: "REC: ou_b.id"
+
+      - step: "The session follows to Operating Unit B"
+        action: "assert"
+        target: "session_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b.id"
+
+  - name: "Operating Unit is read-only once the talent development is open"
+    steps:
+      - step: "Create the talent development c"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "dev_c"
+        values:
+          program_id: "REC: program.id"
+          academic_year_id: "REC: academic_year.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+
+      - step: "Add the external coach to talent development c"
+        action: "create"
+        model: "school_talent_development_coach"
+        values:
+          development_id: "REC: dev_c.id"
+          coach_partner_id: "REC: external_coach.id"
+
+      - step: "Add the student to talent development c"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: dev_c.id"
+          student_id: "REC: student.id"
+
+      - step: "Confirm talent development c"
+        action: "call"
+        target: "dev_c"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve talent development c, which opens it"
+        action: "call"
+        target: "dev_c"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the training session of talent development c"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "session_c"
+        values:
+          development_id: "REC: dev_c.id"
+          date: 2026-08-01
+          time_start: 8.0
+          time_end: 10.0
+          topic: "SSTDOU Algebra drill c"
+
+      - step: "Changing the Operating Unit of an open talent development is refused"
+        action: "form"
+        target: "dev_c"
+        save: false
+        values:
+          operating_unit_id: "REC: ou_b"
+        expect_error:
+          type: "AssertionError"
+          message_contains: "can't write on readonly field"
+
+  - name: "Record rule restricts visibility to the Operating Unit of the user"
+    steps:
+      - step: "Create the talent development x"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "dev_x"
+        values:
+          program_id: "REC: program.id"
+          academic_year_id: "REC: academic_year.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+
+      - step: "Add the external coach to talent development x"
+        action: "create"
+        model: "school_talent_development_coach"
+        values:
+          development_id: "REC: dev_x.id"
+          coach_partner_id: "REC: external_coach.id"
+
+      - step: "Add the student to talent development x"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: dev_x.id"
+          student_id: "REC: student.id"
+
+      - step: "Confirm talent development x"
+        action: "call"
+        target: "dev_x"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve talent development x, which opens it"
+        action: "call"
+        target: "dev_x"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the training session of talent development x"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "session_x"
+        values:
+          development_id: "REC: dev_x.id"
+          date: 2026-08-01
+          time_start: 8.0
+          time_end: 10.0
+          topic: "SSTDOU Algebra drill x"
+
+      - step: "Create the talent development y"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "dev_y"
+        values:
+          program_id: "REC: program.id"
+          academic_year_id: "REC: academic_year.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+
+      - step: "Add the external coach to talent development y"
+        action: "create"
+        model: "school_talent_development_coach"
+        values:
+          development_id: "REC: dev_y.id"
+          coach_partner_id: "REC: external_coach.id"
+
+      - step: "Add the student to talent development y"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: dev_y.id"
+          student_id: "REC: student.id"
+
+      - step: "Confirm talent development y"
+        action: "call"
+        target: "dev_y"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve talent development y, which opens it"
+        action: "call"
+        target: "dev_y"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the training session of talent development y"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "session_y"
+        values:
+          development_id: "REC: dev_y.id"
+          date: 2026-08-01
+          time_start: 8.0
+          time_end: 10.0
+          topic: "SSTDOU Algebra drill y"
+
+      - step:
+          "Restricted user searches for talent development Y (Operating Unit B) --
+          excluded"
+        action: "search"
+        model: "school_talent_development"
+        domain: [["id", "=", "REC: dev_y.id"]]
+        save_as: "search_dev_y"
+        as_user: "restricted_user"
+        expect_count: 0
+
+      - step:
+          "Restricted user searches for talent development X (Operating Unit A) --
+          visible"
+        action: "search"
+        model: "school_talent_development"
+        domain: [["id", "=", "REC: dev_x.id"]]
+        save_as: "search_dev_x"
+        as_user: "restricted_user"
+        expect_count: 1
+
+      - step: "Restricted user searches for session Y (Operating Unit B) -- excluded"
+        action: "search"
+        model: "school_talent_development_session"
+        domain: [["id", "=", "REC: session_y.id"]]
+        save_as: "search_session_y"
+        as_user: "restricted_user"
+        expect_count: 0
+
+      - step: "Restricted user searches for session X (Operating Unit A) -- visible"
+        action: "search"
+        model: "school_talent_development_session"
+        domain: [["id", "=", "REC: session_x.id"]]
+        save_as: "search_session_x"
+        as_user: "restricted_user"
+        expect_count: 1
