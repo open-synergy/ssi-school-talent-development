@@ -2,8 +2,9 @@ options:
   auto_refresh: true
 
 # T-01: the ``setup:`` block replays before every scenario inside one
-# transaction that is not rolled back, so every unique code and login is
-# generated per replay and aliases never carry over.
+# transaction that is not rolled back, so every unique key (code, login and
+# the Operating Unit name) is generated per replay and aliases never carry
+# over.
 setup:
   steps:
     - step: "Get main company"
@@ -23,7 +24,8 @@ setup:
       model: "operating.unit"
       save_as: "ou_a"
       values:
-        name: "SSTDOU Operating Unit A"
+        name:
+          "EVAL: 'SSTDOU Operating Unit A %d' % env['operating.unit'].search_count([])"
         code: "EVAL: 'SSTDOUA%d' % env['operating.unit'].search_count([])"
         company_id: "REC: company.id"
         partner_id: "REC: ou_a_partner.id"
@@ -40,7 +42,8 @@ setup:
       model: "operating.unit"
       save_as: "ou_b"
       values:
-        name: "SSTDOU Operating Unit B"
+        name:
+          "EVAL: 'SSTDOU Operating Unit B %d' % env['operating.unit'].search_count([])"
         code: "EVAL: 'SSTDOUB%d' % env['operating.unit'].search_count([])"
         company_id: "REC: company.id"
         partner_id: "REC: ou_b_partner.id"
