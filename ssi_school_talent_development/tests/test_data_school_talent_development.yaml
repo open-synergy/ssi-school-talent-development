@@ -699,3 +699,117 @@ scenarios:
         expect_error:
           type: "ValidationError"
           message_contains: "already takes part"
+
+  - name: "Talent Development - User without session group opens the form"
+    steps:
+      - step: "Create the plain user"
+        action: "create"
+        model: "res.users"
+        save_as: "plain_user"
+        values:
+          name: "SSTD plain user"
+          login: "EVAL: 'sstd_plain_user_%d' % env['res.users'].search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_talent_development.school_talent_development_company_group"
+                - "REF:
+                  ssi_school_talent_development.school_talent_development_user_group"
+
+      - step: "The user creates and saves a development through the form"
+        action: "form"
+        model: "school_talent_development"
+        as_user: "plain_user"
+        save_as: "form_development"
+        values:
+          program_id: "REC: program"
+          academic_year_id: "REC: academic_year"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+
+      - step: "The user opens the saved development again"
+        action: "form"
+        target: "form_development"
+        as_user: "plain_user"
+        save: false
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Talent Development - Viewer without session group opens the form"
+    steps:
+      - step: "Create the viewer user"
+        action: "create"
+        model: "res.users"
+        save_as: "viewer_user"
+        values:
+          name: "SSTD viewer user"
+          login: "EVAL: 'sstd_viewer_user_%d' % env['res.users'].search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_talent_development.school_talent_development_company_group"
+                - "REF:
+                  ssi_school_talent_development.school_talent_development_viewer_group"
+      - step: "Create a draft talent development as the superuser"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "development"
+        values:
+          program_id: "REC: program.id"
+          academic_year_id: "REC: academic_year.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+
+      - step: "The viewer opens the existing development"
+        action: "form"
+        target: "development"
+        as_user: "viewer_user"
+        save: false
+        asserts:
+          program_id:
+            type: "m2o"
+            expected: "REC: program.id"
+
+  - name: "Talent Development - Session group user keeps the sessions field"
+    steps:
+      - step: "Create the session viewer user"
+        action: "create"
+        model: "res.users"
+        save_as: "session_user"
+        values:
+          name: "SSTD session viewer user"
+          login: "EVAL: 'sstd_session_user_%d' % env['res.users'].search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_talent_development.school_talent_development_company_group"
+                - "REF:
+                  ssi_school_talent_development.school_talent_development_session_viewer_group"
+      - step: "Create a draft talent development as the superuser"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "development"
+        values:
+          program_id: "REC: program.id"
+          academic_year_id: "REC: academic_year.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+
+      - step: "The session viewer still gets the sessions field"
+        action: "form"
+        target: "development"
+        as_user: "session_user"
+        save: false
+        asserts:
+          session_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0

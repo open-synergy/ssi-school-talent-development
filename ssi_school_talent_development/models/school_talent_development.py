@@ -195,6 +195,8 @@ class SchoolTalentDevelopment(models.Model):
         comodel_name="school_talent_development_session",
         inverse_name="development_id",
         readonly=True,
+        groups="ssi_school_talent_development."
+        "school_talent_development_session_viewer_group",
         help="Training sessions held for the talent development.",
     )
 
