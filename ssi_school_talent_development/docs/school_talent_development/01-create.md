@@ -53,8 +53,9 @@
 - A new Talent Development record is created in **Draft** status, with its coaches and
   participants.
 - The document number stays `/` until the development is approved.
-- The **Training Sessions** tab is empty and read-only; sessions are made only when the
-  development is **On Progress**.
+- The **Training Sessions** tab is shown only to users in the Training Session group
+  (Viewer, User or Validator); other users do not see it. When shown, it is empty and
+  read-only; sessions are made only when the development is **On Progress**.
 - Saving is rejected when the **Date End** is before the **Date Start**, when the
   **Academic Term** belongs to another academic year, when a coach line has both or
   neither of **Teacher** and **External Coach**, or when a student is listed twice.

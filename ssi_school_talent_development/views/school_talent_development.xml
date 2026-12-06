@@ -116,7 +116,11 @@
                         </form>
                     </field>
                 </page>
-                <page name="session" string="Training Sessions">
+                <page
+                        name="session"
+                        string="Training Sessions"
+                        groups="ssi_school_talent_development.school_talent_development_session_viewer_group"
+                    >
                     <field name="session_ids" nolabel="1">
                         <tree>
                             <field name="display_name" string="# Document" />
