@@ -15,6 +15,25 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: ssi_school_talent_development_competition
+#: code:addons/ssi_school_talent_development_competition/models/school_competition.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change competition school\n"
+"Database ID: %s\n"
+"Problem: Talent development '%s' of participant '%s' belongs to another "
+"school than the competition\n"
+"Solution: Clear the talent development of the participant, or keep the "
+"school of the competition\n"
+msgstr ""
+"\n"
+"Konteks: Mengganti sekolah lomba\n"
+"ID Basis Data: %s\n"
+"Masalah: Bina prestasi '%s' milik peserta '%s' berasal dari sekolah yang "
+"berbeda dari lomba\n"
+"Solusi: Kosongkan bina prestasi peserta, atau pertahankan sekolah lomba\n"
+
+#. module: ssi_school_talent_development_competition
 #: code:addons/ssi_school_talent_development_competition/models/school_competition_participant.py:0
 #, python-format
 msgid ""
@@ -22,7 +41,8 @@ msgid ""
 "Context: Set competition participant\n"
 "Database ID: %s\n"
 "Problem: Student '%s' is not a participant of talent development '%s'\n"
-"Solution: Choose a talent development the student takes part in, or leave it empty\n"
+"Solution: Choose a talent development the student takes part in, or leave it "
+"empty\n"
 msgstr ""
 "\n"
 "Konteks: Mengatur peserta lomba\n"
@@ -37,7 +57,8 @@ msgid ""
 "\n"
 "Context: Set competition participant\n"
 "Database ID: %s\n"
-"Problem: Talent development '%s' belongs to another school than the competition\n"
+"Problem: Talent development '%s' belongs to another school than the "
+"competition\n"
 "Solution: Choose a talent development of the school of the competition\n"
 msgstr ""
 "\n"
@@ -64,18 +85,21 @@ msgid "Competitions"
 msgstr "Lomba"
 
 #. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition__display_name
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant__display_name
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development__display_name
 msgid "Display Name"
 msgstr "Nama Tampilan"
 
 #. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition__id
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant__id
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development__id
 msgid "ID"
 msgstr "ID"
 
 #. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition____last_update
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant____last_update
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development____last_update
 msgid "Last Modified on"
@@ -92,7 +116,13 @@ msgid ""
 "Participant lines of competitions that name this talent development. They "
 "are set on the competition, not here."
 msgstr ""
-"Baris peserta lomba yang menyebut bina prestasi ini. Baris ini diatur pada lomba, bukan di sini."
+"Baris peserta lomba yang menyebut bina prestasi ini. Baris ini diatur pada "
+"lomba, bukan di sini."
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model,name:ssi_school_talent_development_competition.model_school_competition
+msgid "School Competition"
+msgstr "Lomba Sekolah"
 
 #. module: ssi_school_talent_development_competition
 #: model:ir.model,name:ssi_school_talent_development_competition.model_school_competition_participant
@@ -116,4 +146,6 @@ msgid ""
 "competition. Optional. The student must be a participant of it and it must "
 "belong to the school of the competition."
 msgstr ""
-"Bina prestasi yang diikuti siswa sebelum mengikuti lomba. Opsional. Siswa harus menjadi peserta bina prestasi tersebut dan bina prestasi itu harus milik sekolah dari lomba."
+"Bina prestasi yang diikuti siswa sebelum mengikuti lomba. Opsional. Siswa "
+"harus menjadi peserta bina prestasi tersebut dan bina prestasi itu harus "
+"milik sekolah dari lomba."
