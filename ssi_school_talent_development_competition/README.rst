@@ -9,7 +9,9 @@ School Talent Development + Competition
 Links a competition participant to the talent development the student trained
 in. The link is optional, so a competition without any talent development stays
 valid. A linked student must be a participant of that talent development, and
-the talent development must belong to the school of the competition. The talent
+the talent development must belong to the school of the competition, and the
+school of a competition cannot be changed to another school while a participant
+is linked to a talent development of the current school. The talent
 development shows the competitions of its participants in a read-only tab and
 through a smart button.
 
@@ -18,6 +20,7 @@ Work Instruction
 ================
 
 * `Create Competition <docs/school_competition/index.html>`_
+* `Edit Competition <docs/school_competition/index.html>`_
 * `View Competitions of Talent Development <docs/school_talent_development/index.html>`_
 
 
