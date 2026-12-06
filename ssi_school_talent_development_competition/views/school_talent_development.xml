@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_talent_development_view_form_competition" model="ir.ui.view">
+    <field name="name">school_talent_development form - competition</field>
+    <field name="model">school_talent_development</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_talent_development.school_talent_development_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                        name="action_view_competitions"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-trophy"
+                        groups="ssi_school_competition.school_competition_user_group"
+                    >
+                    <field
+                            name="competition_count"
+                            widget="statinfo"
+                            string="Competitions"
+                        />
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='session']" position="after">
+                <page
+                        name="competition"
+                        string="Competitions"
+                        groups="ssi_school_competition.school_competition_user_group"
+                    >
+                    <field name="competition_participant_ids" nolabel="1">
+                        <tree>
+                            <field name="competition_id" />
+                            <field name="student_id" />
+                            <field name="result" />
+                            <field name="rank" />
+                        </tree>
+                        <form>
+                            <group name="competition_participant_group_1">
+                                <field name="competition_id" />
+                                <field name="student_id" />
+                                <field name="result" />
+                                <field name="rank" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
