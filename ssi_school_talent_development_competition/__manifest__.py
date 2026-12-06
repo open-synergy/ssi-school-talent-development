@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "School Talent Development + Competition",
-    "version": "14.0.1.0.3",
+    "version": "14.0.1.0.4",
     "website": "https://simetri-sinergi.id",
     "author": "PT. Simetri Sinergi Indonesia, OpenSynergy Indonesia, "
     "Odoo Community Association (OCA)",
