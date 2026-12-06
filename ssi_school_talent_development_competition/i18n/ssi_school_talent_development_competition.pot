@@ -14,6 +14,17 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_school_talent_development_competition
+#: code:addons/ssi_school_talent_development_competition/models/school_competition.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change competition school\n"
+"Database ID: %s\n"
+"Problem: Talent development '%s' of participant '%s' belongs to another school than the competition\n"
+"Solution: Clear the talent development of the participant, or keep the school of the competition\n"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
 #: code:addons/ssi_school_talent_development_competition/models/school_competition_participant.py:0
 #, python-format
 msgid ""
@@ -53,18 +64,21 @@ msgid "Competitions"
 msgstr ""
 
 #. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition__display_name
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant__display_name
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition__id
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant__id
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development__id
 msgid "ID"
 msgstr ""
 
 #. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition____last_update
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant____last_update
 #: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development____last_update
 msgid "Last Modified on"
@@ -80,6 +94,11 @@ msgstr ""
 msgid ""
 "Participant lines of competitions that name this talent development. They "
 "are set on the competition, not here."
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model,name:ssi_school_talent_development_competition.model_school_competition
+msgid "School Competition"
 msgstr ""
 
 #. module: ssi_school_talent_development_competition
