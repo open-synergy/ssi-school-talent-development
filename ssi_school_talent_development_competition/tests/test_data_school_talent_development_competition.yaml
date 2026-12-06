@@ -1,0 +1,336 @@
+options:
+  auto_refresh: true
+
+# T-01: the ``setup:`` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique key (code) is
+# generated per replay and aliases never carry over. Records of other
+# scenarios stay alive, so each scenario asserts only on its own records.
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSTDC Grade Type"
+        code: "EVAL: 'SSTDCGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSTDC School"
+        code: "EVAL: 'SSTDCSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the other school"
+      action: "create"
+      model: "school"
+      save_as: "other_school"
+      values:
+        name: "SSTDC Other School"
+        code: "EVAL: 'SSTDCOS%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SSTDC Academic Year"
+        code: "EVAL: 'SSTDCAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the contact of student A"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_a"
+      values:
+        name: "SSTDC Contact A"
+
+    - step: "Create student A"
+      action: "create"
+      model: "school_student"
+      save_as: "student_a"
+      values:
+        name: "SSTDC Student A"
+        code: "EVAL: 'SSTDCSA%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_a.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the contact of student B"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_b"
+      values:
+        name: "SSTDC Contact B"
+
+    - step: "Create student B"
+      action: "create"
+      model: "school_student"
+      save_as: "student_b"
+      values:
+        name: "SSTDC Student B"
+        code: "EVAL: 'SSTDCSB%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_b.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the external coach"
+      action: "create"
+      model: "res.partner"
+      save_as: "external_coach"
+      values:
+        name: "SSTDC External Coach"
+
+    - step: "Create the talent program"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "program"
+      values:
+        name: "SSTDC Mathematics Olympiad"
+        code: "EVAL: 'SSTDCPR%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: school.id"
+        talent_type: "academic"
+        field_area: "Mathematics olympiad"
+
+    - step: "Create the talent program of the other school"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "other_program"
+      values:
+        name: "SSTDC Other Olympiad"
+        code: "EVAL: 'SSTDCOP%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: other_school.id"
+        talent_type: "academic"
+        field_area: "Science olympiad"
+
+    - step: "Create the talent development with student A"
+      action: "create"
+      model: "school_talent_development"
+      save_as: "development"
+      values:
+        program_id: "REC: program.id"
+        academic_year_id: "REC: academic_year.id"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+
+    - step: "Add the external coach to the talent development"
+      action: "create"
+      model: "school_talent_development_coach"
+      values:
+        development_id: "REC: development.id"
+        coach_partner_id: "REC: external_coach.id"
+
+    - step: "Add student A to the talent development"
+      action: "create"
+      model: "school_talent_development_participant"
+      values:
+        development_id: "REC: development.id"
+        student_id: "REC: student_a.id"
+
+    - step: "Confirm the talent development"
+      action: "call"
+      target: "development"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+
+    - step: "Approve the talent development, which opens it"
+      action: "call"
+      target: "development"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+    - step: "Create the talent development of the other school"
+      action: "create"
+      model: "school_talent_development"
+      save_as: "other_development"
+      values:
+        program_id: "REC: other_program.id"
+        academic_year_id: "REC: academic_year.id"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+
+    - step: "Add student A to the talent development of the other school"
+      action: "create"
+      model: "school_talent_development_participant"
+      values:
+        development_id: "REC: other_development.id"
+        student_id: "REC: student_a.id"
+
+    - step: "Create the competition level"
+      action: "create"
+      model: "school_competition_level"
+      save_as: "level"
+      values:
+        name: "SSTDC Level"
+        code: "EVAL: 'SSTDCLV%d' % env['school_competition_level'].search_count([])"
+
+scenarios:
+  - name: "Participants link competitions to the talent development"
+    steps:
+      - step: "Create the first competition with a linked participant"
+        action: "create"
+        model: "school_competition"
+        save_as: "competition_1"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-02
+          participant_ids:
+            - - 0
+              - 0
+              - student_id: "REC: student_a.id"
+                talent_development_id: "REC: development.id"
+                result: "Finalist"
+
+      - step: "The talent development lists the participant line and counts one"
+        action: "assert"
+        target: "development"
+        asserts:
+          competition_participant_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          competition_count:
+            type: "value"
+            expected: 1
+
+      - step: "Create the second competition with a linked participant"
+        action: "create"
+        model: "school_competition"
+        save_as: "competition_2"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-09-01
+          date_end: 2026-09-02
+          participant_ids:
+            - - 0
+              - 0
+              - student_id: "REC: student_a.id"
+                talent_development_id: "REC: development.id"
+                result: "Gold Medal"
+
+      - step: "The talent development lists both lines and counts two competitions"
+        action: "assert"
+        target: "development"
+        asserts:
+          competition_participant_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+          competition_count:
+            type: "value"
+            expected: 2
+
+  - name: "A competition without a talent development stays valid"
+    steps:
+      - step: "Create a competition whose participant has no talent development"
+        action: "create"
+        model: "school_competition"
+        save_as: "competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-02
+          participant_ids:
+            - - 0
+              - 0
+              - student_id: "REC: student_b.id"
+                result: "Finalist"
+
+      - step: "Confirm the competition"
+        action: "call"
+        target: "competition"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the competition, which finishes it"
+        action: "call"
+        target: "competition"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "The talent development counts no competition"
+        action: "assert"
+        target: "development"
+        asserts:
+          competition_count:
+            type: "value"
+            expected: 0
+
+  - name: "The talent development must fit the student and the school"
+    steps:
+      - step: "Create the draft competition"
+        action: "create"
+        model: "school_competition"
+        save_as: "competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-02
+
+      - step: "A student who is not a participant of the talent development is rejected"
+        action: "create"
+        model: "school_competition_participant"
+        values:
+          competition_id: "REC: competition.id"
+          student_id: "REC: student_b.id"
+          talent_development_id: "REC: development.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is not a participant of talent development"
+
+      - step: "A talent development of another school is rejected"
+        action: "create"
+        model: "school_competition_participant"
+        values:
+          competition_id: "REC: competition.id"
+          student_id: "REC: student_a.id"
+          talent_development_id: "REC: other_development.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "belongs to another school than the competition"
+
+      - step: "A valid link is accepted"
+        action: "create"
+        model: "school_competition_participant"
+        save_as: "participant"
+        values:
+          competition_id: "REC: competition.id"
+          student_id: "REC: student_a.id"
+          talent_development_id: "REC: development.id"
+
+      - step: "Moving the link to a talent development of another school is rejected"
+        action: "write"
+        target: "participant"
+        values:
+          talent_development_id: "REC: other_development.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "belongs to another school than the competition"

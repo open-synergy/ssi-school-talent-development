@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_competition_view_form_talent_development" model="ir.ui.view">
+    <field name="name">school_competition form - talent development</field>
+    <field name="model">school_competition</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_competition.school_competition_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath
+                    expr="//field[@name='participant_ids']/tree/field[@name='student_id']"
+                    position="after"
+                >
+                <field
+                        name="talent_development_id"
+                        options="{'no_create': True}"
+                        domain="[('school_id', '=', parent.school_id), ('state', 'in', ['open', 'done']), ('participant_ids.student_id', '=', student_id)]"
+                        optional="show"
+                    />
+            </xpath>
+            <xpath
+                    expr="//field[@name='participant_ids']/form//field[@name='student_id']"
+                    position="after"
+                >
+                <field
+                        name="talent_development_id"
+                        options="{'no_create': True}"
+                        domain="[('school_id', '=', parent.school_id), ('state', 'in', ['open', 'done']), ('participant_ids.student_id', '=', student_id)]"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
