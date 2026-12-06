@@ -334,3 +334,57 @@ scenarios:
         expect_error:
           type: "ValidationError"
           message_contains: "belongs to another school than the competition"
+
+  - name: "The school of a competition cannot leave its linked participants"
+    steps:
+      - step: "Create the draft competition with a linked participant"
+        action: "create"
+        model: "school_competition"
+        save_as: "linked_competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-02
+          participant_ids:
+            - - 0
+              - 0
+              - student_id: "REC: student_a.id"
+                talent_development_id: "REC: development.id"
+
+      - step: "Changing the school is rejected while a participant is linked"
+        action: "write"
+        target: "linked_competition"
+        values:
+          school_id: "REC: other_school.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "of participant 'SSTDC Student A' belongs to another school than the
+            competition"
+
+      - step: "Create the draft competition without any link"
+        action: "create"
+        model: "school_competition"
+        save_as: "free_competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-02
+          participant_ids:
+            - - 0
+              - 0
+              - student_id: "REC: student_b.id"
+
+      - step: "Changing the school is accepted when no participant is linked"
+        action: "write"
+        target: "free_competition"
+        values:
+          school_id: "REC: other_school.id"
+        asserts:
+          school_id:
+            type: "m2o"
+            expected: "REC: other_school"
