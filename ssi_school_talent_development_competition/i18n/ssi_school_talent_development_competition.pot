@@ -1,0 +1,106 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_talent_development_competition
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_school_talent_development_competition
+#: code:addons/ssi_school_talent_development_competition/models/school_competition_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set competition participant\n"
+"Database ID: %s\n"
+"Problem: Student '%s' is not a participant of talent development '%s'\n"
+"Solution: Choose a talent development the student takes part in, or leave it empty\n"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: code:addons/ssi_school_talent_development_competition/models/school_competition_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set competition participant\n"
+"Database ID: %s\n"
+"Problem: Talent development '%s' belongs to another school than the competition\n"
+"Solution: Choose a talent development of the school of the competition\n"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development__competition_count
+msgid "Competition Count"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development__competition_participant_ids
+msgid "Competition Participants"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: code:addons/ssi_school_talent_development_competition/models/school_talent_development.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_school_talent_development_competition.school_talent_development_view_form_competition
+#, python-format
+msgid "Competitions"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant__display_name
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant__id
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant____last_update
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_talent_development____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,help:ssi_school_talent_development_competition.field_school_talent_development__competition_count
+msgid "Number of different competitions that name this talent development."
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,help:ssi_school_talent_development_competition.field_school_talent_development__competition_participant_ids
+msgid ""
+"Participant lines of competitions that name this talent development. They "
+"are set on the competition, not here."
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model,name:ssi_school_talent_development_competition.model_school_competition_participant
+msgid "School Competition Participant"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model,name:ssi_school_talent_development_competition.model_school_talent_development
+msgid "School Talent Development"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,field_description:ssi_school_talent_development_competition.field_school_competition_participant__talent_development_id
+msgid "Talent Development"
+msgstr ""
+
+#. module: ssi_school_talent_development_competition
+#: model:ir.model.fields,help:ssi_school_talent_development_competition.field_school_competition_participant__talent_development_id
+msgid ""
+"Talent development the student trained in before taking part in the "
+"competition. Optional. The student must be a participant of it and it must "
+"belong to the school of the competition."
+msgstr ""
