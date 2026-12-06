@@ -22,7 +22,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_school_talent_development](ssi_school_talent_development/) | 14.0.1.0.2 |  | School Talent Development
-[ssi_school_talent_development_competition](ssi_school_talent_development_competition/) | 14.0.1.0.1 |  | School Talent Development + Competition
+[ssi_school_talent_development_competition](ssi_school_talent_development_competition/) | 14.0.1.0.2 |  | School Talent Development + Competition
 [ssi_school_talent_development_operating_unit](ssi_school_talent_development_operating_unit/) | 14.0.1.0.2 |  | School Talent Development + Operating Unit
 
 [//]: # (end addons)
