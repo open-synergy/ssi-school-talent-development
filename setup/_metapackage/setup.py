@@ -9,6 +9,7 @@ setuptools.setup(
     version=version,
     install_requires=[
         'odoo14-addon-ssi_school_talent_development',
+        'odoo14-addon-ssi_school_talent_development_competition',
         'odoo14-addon-ssi_school_talent_development_operating_unit',
     ],
     classifiers=[
